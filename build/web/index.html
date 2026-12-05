@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add Profile</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html">Add Profile</a>
+        <a href="ProfileServlet">View Profiles</a>
+    </nav>
+
+    <main class="card">
+        <h1>Personal Profile</h1>
+        <p class="subtitle">Fill in your details to save your profile.</p>
+
+        <form action="ProfileServlet" method="post">
+
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" maxlength="100" placeholder="eg: Muhammad Danial Hakimi" required>
+
+            <label for="studentID">Student ID</label>
+            <input type="text" id="studentID" name="studentID" maxlength="20" placeholder="eg: 2026138509" required>
+
+            <label for="programme">Programme</label>
+            <input type="text" id="programme" name="programme" maxlength="100" placeholder="eg: CS240" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" maxlength="100" placeholder="eg: student@gmail.com" required>
+
+            <label for="hobbies">Hobbies</label>
+            <input type="text" id="hobbies" name="hobbies" maxlength="255" placeholder="eg: Reading, Gaming, Music">
+
+            <label for="introduction">Short Self-Introduction</label>
+            <textarea rows="5" id="introduction" name="introduction" maxlength="500"></textarea>
+            <small id="charCount" class="char-count">0 / 500 characters</small>
+
+            <button type="submit" class="btn btn-block">Save Profile</button>
+        </form>
+    </main>
+
+    <script>
+        const intro = document.getElementById("introduction");
+        const counter = document.getElementById("charCount");
+        const MAX_CHARS = 500;
+
+        intro.addEventListener("input", function () {
+            const count = intro.value.length;
+            counter.textContent = count + " / " + MAX_CHARS + " characters";
+            counter.style.color = count >= MAX_CHARS ? "#dc2626" : "#6b7280";
+        });
+    </script>
+</body>
+</html>
